@@ -57,7 +57,7 @@ for k in range(1, 20, 2):
 best_score = max(val_score)
 best_index = val_score.index(best_score)
 best_k = k_val[best_index]
-
+print(best_k)
 print(f"Best K value: {best_k}")
 print(f"Best validation score: {best_score:.3f}")
 
@@ -118,9 +118,27 @@ plt.ylabel('Actual')
 plt.title('CONFUSION MATRIX')
 plt.show()
 
+sl = float(input("Enter the Length of sepal:"))
+sw = float(input("Enter the Width of sepal:"))
+pl = float(input("Enter the petal length:"))
+pw = float(input("Enter the petal width:"))
 
+flower_input = {
+    "SepalLengthCm" : [sl],
+    "SepalWidthCm" : [sw],
+    "PetalLengthCm" : [pl],
+    "PetalWidthCm" : [pw]
+}
 
+new_input = pd.DataFrame(flower_input)
+print(new_input)
 
+input_model = KNeighborsClassifier(n_neighbors=best_k)
+
+input_model.fit(X_train, y_train)
+y_predicted = input_model.predict(new_input)
+
+print(f"The flower predicted is:{y_predicted}")
 
 
 
